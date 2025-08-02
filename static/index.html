@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsHub - Главные новости</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NewsHub</h1>
+            <div class="subtitle">Последние новости в режиме реального времени</div>
+            <div class="status">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Подключение...</span>
+            </div>
+        </header>
+
+        <div class="admin-panel">
+            <h2 class="admin-title">Административная панель</h2>
+            <div class="admin-controls">
+                <button class="btn generate" onclick="generateNews()">
+                    <span id="generateText">Сгенерировать новость</span>
+                </button>
+                <button class="btn" onclick="clearNews()">Очистить все новости</button>
+                <button class="btn" onclick="toggleAutoUpdate()">
+                    <span id="autoUpdateText">Остановить автообновление</span>
+                </button>
+            </div>
+            <div class="stats" id="statsPanel">
+                <div class="stat-item">
+                    <span class="stat-label">Всего новостей:</span>
+                    <span class="stat-value" id="totalNews">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Последнее обновление:</span>
+                    <span class="stat-value" id="lastUpdate">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-filters">
+            <button class="filter-btn active" data-category="all">Все</button>
+            <button class="filter-btn" data-category="Технологии">Технологии</button>
+            <button class="filter-btn" data-category="Наука">Наука</button>
+            <button class="filter-btn" data-category="Экономика">Экономика</button>
+        </div>
+
+        <div id="newsContainer">
+            <div id="newsList" class="news-grid"></div>
+            <div id="emptyState" class="empty-state">
+                <div class="loading-spinner"></div>
+                <p>Загрузка новостей...</p>
+            </div>
+            <div id="errorState" class="error-state" style="display: none;">
+                <p>Ошибка загрузки новостей. Проверьте подключение к серверу.</p>
+                <button class="btn" onclick="loadNews()">Повторить</button>
+            </div>
+        </div>
+
+        <!-- Модальное окно для создания новости -->
+        <div id="createNewsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Создать новость</h3>
+                    <span class="close" onclick="closeModal()">&times;</span>
+                </div>
+                <form id="newsForm">
+                    <div class="form-group">
+                        <label for="newsTitle">Заголовок:</label>
+                        <input type="text" id="newsTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsContent">Содержание:</label>
+                        <textarea id="newsContent" name="content" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsCategory">Категория:</label>
+                        <select id="newsCategory" name="category" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="Технологии">Технологии</option>
+                            <option value="Наука">Наука</option>
+                            <option value="Экономика">Экономика</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+                        <button type="submit" class="btn generate">Создать</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-btn" onclick="openModal()" title="Создать новость">
+        <span>+</span>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
